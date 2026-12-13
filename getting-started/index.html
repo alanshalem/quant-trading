@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1095,9 +1095,9 @@
 <h3 id="1-download-candles">1. Download candles<a class="headerlink" href="#1-download-candles" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.connectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCXTLoader</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">loader</span> <span class="o">=</span> <span class="n">CCXTLoader</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binanceusdm&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">loader</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;BTC/USDT:USDT&quot;</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="s2">&quot;2023-01-01&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">df</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;BTC/USDT:USDT&quot;</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">loader</span> <span class="o">=</span> <span class="n">CCXTLoader</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binanceusdm"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">loader</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"BTC/USDT:USDT"</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="s2">"2023-01-01"</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">df</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"BTC/USDT:USDT"</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
 </code></pre></div>
 <p><code>CCXTLoader</code> caches parquet files under <code>data/cache/ccxt/&lt;exchange&gt;/&lt;timeframe&gt;/</code>. Re-calling <code>.load()</code> reads from cache — no network hit.</p>
 <h3 id="2-configure-the-strategy">2. Configure the strategy<a class="headerlink" href="#2-configure-the-strategy" title="Permanent link">&para;</a></h3>
@@ -1105,11 +1105,11 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">strategy</span> <span class="o">=</span> <span class="n">EnvelopeStrategy</span><span class="p">(</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">params</span><span class="o">=</span><span class="p">{</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="s2">&quot;average_type&quot;</span><span class="p">:</span> <span class="s2">&quot;SMA&quot;</span><span class="p">,</span>         <span class="c1"># &#39;SMA&#39; | &#39;EMA&#39; | &#39;WMA&#39; | &#39;DCM&#39;</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="s2">&quot;average_period&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="s2">&quot;envelopes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">],</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="s2">&quot;stop_loss_pct&quot;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="s2">&quot;position_size_percentage&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="s2">"average_type"</span><span class="p">:</span> <span class="s2">"SMA"</span><span class="p">,</span>         <span class="c1"># 'SMA' | 'EMA' | 'WMA' | 'DCM'</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="s2">"average_period"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="s2">"envelopes"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">],</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="s2">"stop_loss_pct"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="s2">"position_size_percentage"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="p">},</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">ohlcv</span><span class="o">=</span><span class="n">df</span><span class="p">,</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">)</span>
@@ -1124,7 +1124,7 @@
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">results</span><span class="o">.</span><span class="n">print_metrics</span><span class="p">()</span>      <span class="c1"># Sharpe/Sortino/Calmar, profit factor, drawdowns</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">results</span><span class="o">.</span><span class="n">plot_equity</span><span class="p">()</span>        <span class="c1"># altair</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">results</span><span class="o">.</span><span class="n">plot_drawdown</span><span class="p">()</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">results</span><span class="o">.</span><span class="n">plot_monthly_performance</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">results</span><span class="o">.</span><span class="n">plot_monthly_performance</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="4-extend-with-your-own-strategy">4. Extend with your own strategy<a class="headerlink" href="#4-extend-with-your-own-strategy" title="Permanent link">&para;</a></h3>
 <p>Subclass <code>quant_research.strategies.base.BaseStrategy</code> and implement
@@ -1138,17 +1138,17 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.connectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinanceConnector</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">conn</span> <span class="o">=</span> <span class="n">BinanceConnector</span><span class="p">()</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">conn</span><span class="o">.</span><span class="n">download_date_range</span><span class="p">(</span><span class="s2">&quot;BTCUSDT&quot;</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="s2">&quot;2023-01-01&quot;</span><span class="p">,</span> <span class="n">end_date</span><span class="o">=</span><span class="s2">&quot;2023-12-31&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">conn</span><span class="o">.</span><span class="n">download_date_range</span><span class="p">(</span><span class="s2">"BTCUSDT"</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="s2">"2023-01-01"</span><span class="p">,</span> <span class="n">end_date</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">)</span>
 </code></pre></div>
 <p>Ticks land in <code>data/cache/BTCUSDT-trades-YYYY-MM-DD.parquet</code>.</p>
 <h3 id="2-aggregate-add-features">2. Aggregate + add features<a class="headerlink" href="#2-aggregate-add-features" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.engineering</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_ohlc_timeseries</span><span class="p">,</span> <span class="n">add_log_return_features</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">load_ohlc_timeseries</span><span class="p">(</span><span class="s2">&quot;BTCUSDT&quot;</span><span class="p">,</span> <span class="s2">&quot;1h&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">add_log_return_features</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">&quot;close&quot;</span><span class="p">,</span> <span class="n">forecast_horizon</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_no_lags</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">load_ohlc_timeseries</span><span class="p">(</span><span class="s2">"BTCUSDT"</span><span class="p">,</span> <span class="s2">"1h"</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">add_log_return_features</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"close"</span><span class="p">,</span> <span class="n">forecast_horizon</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_no_lags</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;close_log_return_lag_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">target</span> <span class="o">=</span> <span class="s2">&quot;close_log_return&quot;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"close_log_return_lag_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">target</span> <span class="o">=</span> <span class="s2">"close_log_return"</span>
 </code></pre></div>
 <h3 id="3-train-a-model-get-trade-results">3. Train a model, get trade results<a class="headerlink" href="#3-train-a-model-get-trade-results" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_seed</span>
@@ -1159,7 +1159,7 @@
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LinearModel</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">))</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">trades</span> <span class="o">=</span> <span class="n">learn_model_trades</span><span class="p">(</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">df</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">features</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">optimizer_type</span><span class="o">=</span><span class="s2">&quot;lbfgs&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">optimizer_type</span><span class="o">=</span><span class="s2">"lbfgs"</span><span class="p">,</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">)</span>
 </code></pre></div>
 <p><code>trades</code> is a Polars frame with <code>y_pred</code>, <code>y_true</code>, <code>is_won</code>, <code>position</code>,
@@ -1167,7 +1167,7 @@
 <h3 id="4-apply-fees-leverage">4. Apply fees + leverage<a class="headerlink" href="#4-apply-fees-leverage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.backtest</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_compounding_trades</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Requires &#39;open&#39;, &#39;dir_signal&#39;, &#39;cum_trade_log_return&#39; columns</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Requires 'open', 'dir_signal', 'cum_trade_log_return' columns</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">trades</span> <span class="o">=</span> <span class="n">add_compounding_trades</span><span class="p">(</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">trades</span><span class="p">,</span> <span class="n">capital</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">leverage</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">maker_fee</span><span class="o">=</span><span class="mf">0.0001</span><span class="p">,</span> <span class="n">taker_fee</span><span class="o">=</span><span class="mf">0.0003</span><span class="p">,</span>
@@ -1176,9 +1176,9 @@
 <h3 id="5-annualized-metrics">5. Annualized metrics<a class="headerlink" href="#5-annualized-metrics" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">quant_research.backtest</span><span class="w"> </span><span class="kn">import</span> <span class="n">sharpe_annualization_factor</span><span class="p">,</span> <span class="n">eval_model_performance</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">ann</span> <span class="o">=</span> <span class="n">sharpe_annualization_factor</span><span class="p">(</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">ann</span> <span class="o">=</span> <span class="n">sharpe_annualization_factor</span><span class="p">(</span><span class="s2">"1h"</span><span class="p">)</span>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">perf</span> <span class="o">=</span> <span class="n">eval_model_performance</span><span class="p">(</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">y_actual</span><span class="o">=</span><span class="n">trades</span><span class="p">[</span><span class="s2">&quot;y_true&quot;</span><span class="p">],</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">trades</span><span class="p">[</span><span class="s2">&quot;y_pred&quot;</span><span class="p">],</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">y_actual</span><span class="o">=</span><span class="n">trades</span><span class="p">[</span><span class="s2">"y_true"</span><span class="p">],</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">trades</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">],</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">feature_names</span><span class="o">=</span><span class="n">features</span><span class="p">,</span> <span class="n">target_name</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">annualized_rate</span><span class="o">=</span><span class="n">ann</span><span class="p">,</span>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
 </code></pre></div>
@@ -1186,7 +1186,7 @@
 <h2 id="path-c-bring-your-own-candles">Path C — Bring your own candles<a class="headerlink" href="#path-c-bring-your-own-candles" title="Permanent link">&para;</a></h2>
 <p>Neither connector quite fits? Feed any polars OHLCV frame into the event-driven path. Required columns: <code>datetime</code>, <code>open</code>, <code>high</code>, <code>low</code>, <code>close</code> (plus <code>volume</code> optional).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="s2">&quot;my_data.parquet&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;datetime&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="s2">"my_data.parquet"</span><span class="p">)</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">"datetime"</span><span class="p">)</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">strategy</span> <span class="o">=</span> <span class="n">EnvelopeStrategy</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="o">...</span><span class="p">},</span> <span class="n">ohlcv</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
@@ -1250,10 +1250,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
