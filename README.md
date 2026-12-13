@@ -127,10 +127,14 @@ quant-trading/
 │       └── py.typed                    # PEP 561 marker
 │
 ├── accelerator/                        # Learning materials
-│   ├── 01_fundamentals/                # 8 Python + stats warmup notebooks
+│   ├── 01_fundamentals/                # 9 Python + stats warmup notebooks
 │   ├── 02_classical_strategies/        # Momentum + mean reversion (pandas, no ML)
 │   ├── 03_ml_strategy/                 # 3-part ML strategy (vectorized paradigm)
-│   └── 04_event_driven_strategies/     # Envelope + SMA backtests (event-driven paradigm)
+│   ├── 04_event_driven_strategies/     # Envelope + SMA backtests (event-driven paradigm)
+│   └── 05_adaptive_models/             # Regime changes: sliding window, online learning, RL
+│
+├── live/                               # Bots that place REAL orders — see live/README.md
+│   └── hyperliquid/                    # Hyperliquid bot: WebSocket + LinReg + scheduled execution
 │
 ├── examples/                           # Runnable .py scripts (no Jupyter required)
 │   └── minimal_envelope.py
@@ -229,6 +233,7 @@ df = loader.load("BTC/USDT:USDT", timeframe="1h")  # polars DataFrame
 | 06 | Classification | Logistic regression, confusion matrix, ROC AUC |
 | 07 | Cross-Validation | Rolling window, expanding window, walk-forward |
 | 08 | Strategy Logic | Entry/exit signals, position sizing, leverage, transaction costs |
+| 09 | Feature Engineering | Movement vs price, return taxonomy, auto/cross-regressive lags, ADL, error correction |
 
 Each `.ipynb` is paired with a `.py` ([jupytext](https://github.com/mwouts/jupytext) sync)
 for diff-friendly version control — edit either side, Jupyter keeps them in
@@ -264,6 +269,15 @@ offline).
 
 Uses the event-driven `quant_research.strategies` classes and
 `BacktestAnalysis` for metrics + plots (Altair + Matplotlib).
+
+### Module 5: Adaptive Models (`05_adaptive_models/`)
+
+What to do when the market stops behaving like the training set — a regime
+change modelled as non-stationarity.
+
+| Notebook | Focus |
+|----------|-------|
+| `01-regime_changes` | Sliding window, encoded memory, online learning (passive-aggressive SGD), policy-gradient RL with entropy regularization |
 
 ### Examples (`examples/`)
 

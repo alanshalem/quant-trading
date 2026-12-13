@@ -100,6 +100,8 @@ All gitignored.
 | `accelerator/02_classical_strategies/`      | **Vectorized (no ML)** — pandas momentum + mean reversion with fees |
 | `accelerator/03_ml_strategy/`               | **Vectorized** — log returns, PyTorch, `learn_model_trades` |
 | `accelerator/04_event_driven_strategies/`   | **Event-driven** — `CCXTLoader`, `EnvelopeStrategy`, `BacktestAnalysis` |
+| `accelerator/05_adaptive_models/`           | Non-stationarity — sliding window, online learning, policy-gradient RL |
+| `live/hyperliquid/`                         | **Live bot** — WebSocket feed, scheduled taker execution, real orders |
 
 ## Sharpe annualization
 
